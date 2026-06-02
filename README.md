@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GitHub Analytics Mesh
 
-## Getting Started
+Interactive GitHub analytics dashboard built with:
 
-First, run the development server:
+- `Next.js` (App Router)
+- `shadcn` components
+- `reactflow` graph visualization
+- `framer-motion` animated gradient mesh background
+- `ux-ui-pro-max-skills` as a git submodule
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+make install
+make run
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supported Input
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Paste any of these in the input box:
 
-## Learn More
+- GitHub username: `torvalds`
+- owner/repo: `muonium-ai/muontickets-unpacked`
+- Full URL: `https://github.com/muonium-ai/muontickets-unpacked.git`
 
-To learn more about Next.js, take a look at the following resources:
+The app extracts analytics and renders:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Summary cards
+- Top signals (contributors/languages or top repos)
+- React Flow graph view
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Optional GitHub Token
 
-## Deploy on Vercel
+For higher GitHub API rate limits, set:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+export GITHUB_TOKEN=your_token_here
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Then run `make run` again.
